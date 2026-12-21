@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabine de Natal da Família · @dramanulara</title>
+<meta name="description" content="Cabine fotográfica de Natal — Natal 2026">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- CABEÇALHO -->
+  <header id="top">
+    <div class="top-side left">
+      <img id="cornerL" class="corner hidden" alt="" src="assets/cabecalho-esquerda.png">
+      <img id="natalImg" class="natal-img hidden" alt="Natal 2026" src="assets/natal2026.png">
+      <span id="natalTag" class="natal-tag">Natal 2026</span>
+    </div>
+    <div class="top-center">
+      <h1>Cabine de Natal da Família</h1>
+      <p class="handle">@dramanulara</p>
+    </div>
+    <div class="top-side right">
+      <button id="btnSound" class="round-btn" title="Som da cabine" aria-label="Ativar ou desativar o som" aria-pressed="true"></button>
+      <button id="btnFull" class="round-btn" title="Tela cheia" aria-label="Tela cheia"></button>
+      <img id="cornerR" class="corner hidden" alt="" src="assets/cabecalho-direita.png">
+    </div>
+  </header>
+
+  <main id="stage">
+
+    <!-- 1. CAPA -->
+    <section id="screen-cover" class="screen active">
+      <button id="treeBtn" class="tree-btn" aria-label="Clique na árvore para começar">
+        <img src="assets/capa.jpg" alt="Árvore de Natal" draggable="false">
+        <span class="sp s1"></span><span class="sp s2"></span><span class="sp s3"></span>
+        <span class="sp s4"></span><span class="sp s5"></span><span class="sp s6"></span>
+      </button>
+      <p class="hint cover-hint">Clique na árvore para começar</p>
+    </section>
+
+    <!-- 2. CÂMERA -->
+    <section id="screen-camera" class="screen">
+      <div class="cam-wrap">
+        <p id="camHint" class="hint">Escolha a quantidade de fotos e prepare seu melhor sorriso!</p>
+        <div class="cam-row">
+          <div class="cam-stage" id="camStage">
+            <video id="video" playsinline muted autoplay></video>
+            <div id="camMsg" class="cam-msg hidden"></div>
+            <div id="countdown" aria-live="assertive"></div>
+            <div id="counter" class="hidden">0/3</div>
+            <div id="flash"></div>
+            <div id="readyMsg" class="hidden">Suas lembranças estão prontas!</div>
+          </div>
+          <aside id="thumbs" aria-hidden="true"></aside>
+        </div>
+        <div id="camControls" class="cam-controls">
+          <div class="choice" role="radiogroup" aria-label="Quantidade de fotografias">
+            <button class="choice-btn" data-n="3" role="radio" aria-checked="false"><b>3</b><span>fotografias</span></button>
+            <button class="choice-btn active" data-n="4" role="radio" aria-checked="true"><b>4</b><span>fotografias</span></button>
+          </div>
+          <button id="btnStart" class="btn primary big" disabled>Iniciar fotos</button>
+        </div>
+        <div id="camRunning" class="cam-controls hidden">
+          <button id="btnCancel" class="btn ghost">Cancelar</button>
+        </div>
+        <button id="camBack" class="link-btn">← Voltar à árvore</button>
+      </div>
+    </section>
+
+    <!-- 2b. IMPRESSORA -->
+    <section id="screen-print" class="screen">
+      <div class="printer">
+        <div class="machine" id="machine">
+          <span class="led"></span><b>Cabine de Natal</b><span class="led r"></span>
+          <div class="slot"></div>
+        </div>
+        <div class="strip-window"><canvas id="printStrip"></canvas></div>
+      </div>
+      <p id="printMsg" class="hint">Imprimindo suas lembranças…</p>
+    </section>
+
+    <!-- 3. EDITOR -->
+    <section id="screen-editor" class="screen">
+      <div class="editor">
+        <div class="preview-col" id="previewCol">
+          <div class="preview-card">
+            <canvas id="preview"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Personalize sua tira de Natal.</h2>
+            <nav class="tabs" role="tablist">
+              <button class="tab active" data-tab="papel" role="tab">Papel</button>
+              <button class="tab" data-tab="efeito" role="tab">Efeito</button>
+              <button class="tab" data-tab="texto" role="tab">Texto</button>
+              <button class="tab" data-tab="carimbo" role="tab">Carimbo</button>
+            </nav>
+          </div>
+
+          <div class="panel-body">
+            <div class="tabpane active" id="pane-papel">
+              <div class="paper-grid" id="paperGrid"></div>
+            </div>
+
+            <div class="tabpane" id="pane-efeito">
+              <div class="fx-grid" id="fxGrid"></div>
+            </div>
+
+            <div class="tabpane" id="pane-texto">
+              <label class="field-label" for="msgInput">Mensagem</label>
+              <input id="msgInput" type="text" maxlength="40" autocomplete="off" placeholder="Escreva sua mensagem">
+              <div class="chips" id="chips"></div>
+              <label class="field-label">Fonte</label>
+              <div class="font-grid" id="fontGrid"></div>
+              <div class="opt-row">
+                <div class="seg" id="alignSeg" role="group" aria-label="Alinhamento">
+                  <button data-a="left" title="Alinhar à esquerda" aria-label="Esquerda"></button>
+                  <button data-a="center" title="Centralizar" aria-label="Centro"></button>
+                  <button data-a="right" title="Alinhar à direita" aria-label="Direita"></button>
+                </div>
+                <label class="toggle"><input type="checkbox" id="chkDate" checked><span></span>Data <em id="dateLabel"></em></label>
+                <label class="toggle"><input type="checkbox" id="chkSig" checked><span></span>Assinatura @dramanulara</label>
+              </div>
+            </div>
+
+            <div class="tabpane" id="pane-carimbo">
+              <div class="sticker-grid" id="stickerGrid"></div>
+              <div class="sticker-tools">
+                <p id="stickerHint" class="mini-hint">Clique em um carimbo e depois na tira para colocá-lo.</p>
+                <label class="size-ctl">Tamanho
+                  <input type="range" id="sizeRange" min="60" max="520" value="190" disabled>
+                </label>
+                <button id="btnRemoveSel" class="btn small" disabled>Remover selecionado</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-actions">
+            <div class="row">
+              <button id="btnUndo" class="btn" disabled>Desfazer</button>
+              <button id="btnClear" class="btn">Limpar</button>
+              <button id="btnRetake" class="btn">Tirar novas fotos</button>
+            </div>
+            <div class="row">
+              <button id="btnShare" class="btn">Compartilhar</button>
+              <button id="btnPrint" class="btn">Imprimir</button>
+              <button id="btnSave" class="btn primary">Salvar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer id="foot"><img src="assets/rodape.png" alt="Christmas at Apartment 202" draggable="false"></footer>
+</div>
+
+<div id="saved" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <img id="savedImg" alt="Sua tira de Natal">
+    <div class="modal-text">
+      <h3>Sua lembrança de Natal está pronta para guardar!</h3>
+      <p id="savedName"></p>
+      <div class="modal-btns">
+        <button id="mShare" class="btn">Compartilhar</button>
+        <button id="mPrint" class="btn">Imprimir</button>
+        <button id="mNew" class="btn">Novas fotos</button>
+        <button id="mClose" class="btn primary">Voltar à edição</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="printArea"><img id="printImg" alt=""></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
